@@ -44,6 +44,7 @@ function Footer() {
                             <a href="/#work">Work</a>
                             <a href="/#process">Process</a>
                             <a href="/#capabilities">Capabilities</a>
+                            <a href="/blog">Blog</a>
                             <a href="/careers">Careers</a>
                             <a href="/#contact">Contact</a>
                         </div>
@@ -58,6 +59,7 @@ function Footer() {
                         <div className="footer-col">
                             <span className="footer-col-title mono">Connect</span>
                             <a href="https://www.facebook.com/cleverprojects" target="_blank" rel="noopener noreferrer">Facebook</a>
+                            <a href="https://www.facebook.com/noiragencylk/" target="_blank" rel="noopener noreferrer">Noir Agency</a>
                             <a href="https://www.instagram.com/clever.project" target="_blank" rel="noopener noreferrer">Instagram</a>
                             <a href="https://www.youtube.com/@Clever.Project" target="_blank" rel="noopener noreferrer">YouTube</a>
                             <a href="https://www.linkedin.com/company/cleverprojects/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
