@@ -1,0 +1,679 @@
+/* ========================
+   BLOG
+   ======================== */
+
+.blog-page {
+    background: var(--void);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.blog-container {
+    max-width: 1200px;
+}
+
+.blog-accent {
+    color: var(--accent);
+    text-shadow: 0 0 60px var(--accent-glow);
+}
+
+/* ---------- Index hero ---------- */
+.blog-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 11rem 0 4rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.blog-hero-glow {
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    max-width: 800px;
+    max-height: 800px;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.22) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+.blog-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--text-secondary);
+}
+
+.blog-eyebrow-line {
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+}
+
+.blog-hero-title {
+    font-size: clamp(2.6rem, 7vw, 5.25rem);
+    font-weight: 700;
+    line-height: 0.98;
+    margin-bottom: 1.5rem;
+}
+
+.blog-hero-sub {
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    color: var(--text-secondary);
+    max-width: 620px;
+}
+
+/* ---------- Index list ---------- */
+.blog-list-section {
+    padding: 4rem 0 7rem;
+}
+
+.blog-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.blog-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.3s var(--ease-out), transform 0.4s var(--ease-out);
+}
+
+.blog-card:hover {
+    border-color: rgba(124, 58, 237, 0.5);
+    transform: translateY(-4px);
+}
+
+.blog-card-image {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.blog-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out);
+}
+
+.blog-card:hover .blog-card-image img {
+    transform: scale(1.04);
+}
+
+.blog-card-body {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    flex: 1;
+}
+
+.blog-meta {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+}
+
+.blog-card-title {
+    font-size: 1.6rem;
+    line-height: 1.15;
+}
+
+.blog-card-excerpt {
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+}
+
+.blog-card-cta {
+    margin-top: auto;
+    font-size: 0.8rem;
+    color: var(--text);
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* ---------- Post ---------- */
+.post-hero {
+    padding: 10rem 0 0;
+}
+
+.post-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.post-breadcrumb a {
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.post-breadcrumb a:hover {
+    color: var(--accent);
+}
+
+.post-title {
+    font-size: clamp(2.2rem, 5.5vw, 4.25rem);
+    font-weight: 700;
+    line-height: 1.02;
+    max-width: 960px;
+    margin-bottom: 1.5rem;
+}
+
+.post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+}
+
+.post-cover {
+    margin: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    aspect-ratio: 21 / 9;
+    border: 1px solid var(--border);
+}
+
+.post-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.post-body {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 4rem 0 6rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #d6d6de;
+}
+
+.post-body > p,
+.post-body > ul,
+.post-body > h3 {
+    margin-bottom: 1.5rem;
+}
+
+.post-body h2 {
+    font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+    line-height: 1.1;
+    color: var(--text);
+    margin: 4rem 0 1.25rem;
+    scroll-margin-top: 120px;
+}
+
+.post-body h3 {
+    font-size: 1.4rem;
+    line-height: 1.2;
+    color: var(--text);
+}
+
+.post-body a:not(.btn):not(.post-stack-item):not(.post-back) {
+    color: #b794ff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.post-body strong {
+    color: var(--text);
+}
+
+.post-lead {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    color: var(--text);
+}
+
+/* Table of contents */
+.post-toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.5rem 1.75rem;
+    margin: 2.5rem 0;
+}
+
+.post-toc-title {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+}
+
+.post-toc ol {
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 1rem;
+}
+
+/* Figures */
+.post-figure {
+    margin: 2.5rem 0;
+}
+
+.post-figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+}
+
+.post-figure figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.post-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin: 2.5rem 0;
+}
+
+.post-grid-2 .post-figure {
+    margin: 0;
+}
+
+.post-grid-2 .post-figure img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* 10-day timeline */
+.post-days {
+    list-style: none;
+    margin: 2rem 0 1rem;
+    padding: 0;
+    border-left: 2px solid rgba(124, 58, 237, 0.35);
+}
+
+.post-day {
+    position: relative;
+    padding: 0 0 2.25rem 2rem;
+}
+
+.post-day::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 0.45rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.18);
+}
+
+.post-day-num {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--status-yellow);
+}
+
+.post-day h3 {
+    margin: 0.35rem 0 0.6rem;
+}
+
+.post-list {
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.6rem;
+}
+
+/* Tool stack */
+.post-stack {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 2rem 0 1rem;
+}
+
+.post-stack-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.5rem;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.3s var(--ease-out), background 0.3s var(--ease-out);
+}
+
+.post-stack-item:hover {
+    border-color: rgba(124, 58, 237, 0.5);
+    background: var(--elevated);
+}
+
+.post-stack-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-glow);
+    color: #b794ff;
+    font-size: 1.35rem;
+}
+
+.post-stack-item h3 {
+    font-size: 1.2rem;
+    margin-top: 0.4rem;
+}
+
+.post-stack-item p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.post-stack-cta {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--status-yellow);
+}
+
+/* Quote */
+.post-quote {
+    margin: 2.5rem 0;
+    padding: 2rem 2rem 2rem 2.25rem;
+    border-left: 4px solid var(--status-yellow);
+    background: linear-gradient(90deg, rgba(124, 58, 237, 0.12), transparent);
+    border-radius: 0 18px 18px 0;
+}
+
+.post-quote p {
+    font-size: 1.35rem;
+    line-height: 1.55;
+    color: var(--text);
+    font-family: 'Clash Display', sans-serif;
+}
+
+.post-quote cite {
+    display: block;
+    margin-top: 1rem;
+    font-style: normal;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* CTA */
+.post-cta {
+    margin: 4rem 0 1rem;
+    padding: 2.5rem;
+    border-radius: 24px;
+    border: 1px solid rgba(124, 58, 237, 0.35);
+    background: radial-gradient(circle at 100% 0%, rgba(124, 58, 237, 0.28), transparent 60%), var(--surface);
+}
+
+.post-cta h2 {
+    margin: 0 0 0.75rem;
+}
+
+.post-cta p {
+    color: var(--text-secondary);
+    margin-bottom: 1.75rem;
+}
+
+.post-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* FAQ */
+.post-faq-section h2 {
+    margin-bottom: 1.5rem;
+}
+
+.post-faqs {
+    border-top: 1px solid var(--border-strong);
+}
+
+.post-faq {
+    border-bottom: 1px solid var(--border-strong);
+}
+
+.post-faq-h {
+    margin: 0;
+    font-size: inherit;
+}
+
+.post-faq-q {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.35rem 0;
+    background: none;
+    border: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.post-faq-q i {
+    flex-shrink: 0;
+    font-size: 1.3rem;
+    color: var(--accent);
+    transition: transform 0.3s var(--ease-out);
+}
+
+.post-faq.is-open .post-faq-q i {
+    transform: rotate(45deg);
+}
+
+.post-faq-a {
+    display: grid;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    transition: max-height 0.4s var(--ease-out), opacity 0.3s var(--ease-out), padding 0.3s var(--ease-out);
+}
+
+.post-faq.is-open .post-faq-a {
+    max-height: 400px;
+    opacity: 1;
+    padding-bottom: 1.35rem;
+}
+
+/* Credits + back */
+.post-credits {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.post-credits > span {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.7rem;
+    margin-bottom: 0.5rem;
+}
+
+.post-credits ul {
+    list-style: none;
+    padding: 0;
+}
+
+.post-body .post-credits a {
+    color: var(--text-secondary);
+}
+
+.post-back {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.post-back:hover {
+    color: var(--accent);
+}
+
+.post-inline-link {
+    color: #b794ff;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .blog-hero {
+        padding: 8.5rem 0 3rem;
+    }
+
+    .post-hero {
+        padding-top: 8rem;
+    }
+
+    .post-cover {
+        aspect-ratio: 16 / 10;
+        border-radius: 16px;
+    }
+
+    .post-body {
+        padding: 2.5rem 0 4rem;
+        font-size: 1.02rem;
+    }
+
+    .post-lead {
+        font-size: 1.15rem;
+    }
+
+    .post-stack,
+    .post-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .post-cta {
+        padding: 1.75rem;
+    }
+
+    .post-quote p {
+        font-size: 1.15rem;
+    }
+}
+
+/* ---------- Breathing room ----------
+   The site-wide heading style is very tight (-0.03em, line-height 1), which makes
+   long blog headings and FAQ questions run together. Loosen it inside articles. */
+.post-body {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+}
+
+.post-body h2,
+.post-body h3,
+.post-faq-q {
+    letter-spacing: -0.005em;
+    word-spacing: 0.06em;
+    line-height: 1.25;
+}
+
+.post-body > p,
+.post-body > ul {
+    margin-bottom: 1.75rem;
+}
+
+.post-day {
+    padding-bottom: 2.75rem;
+}
+
+.post-day p {
+    margin-top: 0.25rem;
+}
+
+.post-faq-section {
+    margin-top: 5rem;
+}
+
+.post-faqs {
+    border-top: none;
+    display: grid;
+    gap: 0.85rem;
+}
+
+.post-faq {
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    background: var(--surface);
+    padding: 0 1.5rem;
+    transition: border-color 0.3s var(--ease-out);
+}
+
+.post-faq.is-open {
+    border-color: rgba(124, 58, 237, 0.45);
+}
+
+.post-faq-q {
+    padding: 1.4rem 0;
+}
+
+.post-faq-a {
+    line-height: 1.75;
+}
+
+.post-faq.is-open .post-faq-a {
+    padding-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .post-body {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .post-faq {
+        padding: 0 1.1rem;
+    }
+
+    .post-faq-q {
+        font-size: 1rem;
+        padding: 1.15rem 0;
+    }
+}

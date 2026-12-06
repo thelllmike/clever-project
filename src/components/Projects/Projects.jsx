@@ -79,6 +79,24 @@ Tech Stack: WordPress • WooCommerce • Elementor • SEO • Performance Opti
         link: 'https://www.instagram.com/clever.project',
         videoUrl: 'https://youtu.be/hJNWuVMgMoc?si=DvFCe6imt563VSR_',
     },
+    {
+        id: 5,
+        title: 'Anura Optical',
+        image: '/img/anura-optical.webp',
+        description: `An online eyewear store for Anura Optical where customers can try frames on their own face, measure their fit with their phone camera and order to their door anywhere in Sri Lanka.
+
+Key Features:
+• 3D virtual try-on — The camera maps the customer's face and the frames follow as they turn their head.
+• PD & frame-fit measurement — Pupillary distance and face width measured with the camera, used for lenses and to suggest frames that fit.
+• Try @ Home — Customers pick up to 5 frames to try in their living room before they buy.
+• Full catalog — Eyeglasses, sunglasses, computer glasses, contact lenses, kids and aviators.
+• Free eye test booking — Customers can book an eye test straight from the site.
+• Cash on delivery — Island-wide delivery with COD, built for how Sri Lankans shop.
+
+Tech Stack: Web App • 3D Face Tracking • Camera PD Measurement • E-commerce • SEO`,
+        link: 'https://www.anuraopticals.com/',
+        videoUrl: 'https://youtu.be/QMCSnG0l8k8',
+    },
 ]
 
 function RightScrollHint({ hide }) {
@@ -107,23 +125,25 @@ function ScrollMouseHint() {
 export default function Projects() {
     useSeo({
         title: 'Our Projects | Web, Mobile & E-Commerce | Clever Project',
-        description: 'Selected projects by Clever Project: mobile apps, e-commerce platforms and web applications built for businesses in Sri Lanka and abroad.',
+        description: 'Selected projects by Clever Project: mobile apps, e-commerce stores like Anura Optical, and web applications built for businesses in Sri Lanka and abroad.',
         path: '/projects'
     })
     const rootRef = useRef(null)
     const [videoOpen, setVideoOpen] = useState(false)
     const [activeVideo, setActiveVideo] = useState(null)
     const [activeTitle, setActiveTitle] = useState('')
+    const [activePoster, setActivePoster] = useState(null)
     const [descOpen, setDescOpen] = useState(false)
     const [descTitle, setDescTitle] = useState('')
     const [descText, setDescText] = useState('')
 
-    const openVideo = (url, title) => {
+    const openVideo = (url, title, poster) => {
         setActiveVideo(url)
+        setActivePoster(poster || null)
         setActiveTitle(title || 'Video')
         setVideoOpen(true)
     }
-    const closeVideo = () => { setVideoOpen(false); setActiveVideo(null); setActiveTitle('') }
+    const closeVideo = () => { setVideoOpen(false); setActiveVideo(null); setActiveTitle(''); setActivePoster(null) }
     const openDesc = (title, description) => {
         setDescTitle(title || 'Details')
         setDescText(description || '')
@@ -240,7 +260,7 @@ export default function Projects() {
     return (
         <div ref={rootRef} className="projects-page">
             <CustomCursor />
-            <VideoModal open={videoOpen} onClose={closeVideo} videoUrl={activeVideo} title={activeTitle} />
+            <VideoModal open={videoOpen} onClose={closeVideo} videoUrl={activeVideo} title={activeTitle} poster={activePoster} />
             <DescriptionModal open={descOpen} onClose={closeDesc} title={descTitle} description={descText} />
 
             {/* Back nav */}
@@ -297,7 +317,7 @@ export default function Projects() {
                                     </a>
                                 )}
                                 {item.videoUrl && (
-                                    <button onClick={() => openVideo(item.videoUrl, item.title)} className="pin-btn pin-btn-outline">
+                                    <button onClick={() => openVideo(item.videoUrl, item.title, item.videoPoster)} className="pin-btn pin-btn-outline">
                                         Watch Video
                                     </button>
                                 )}

@@ -20,8 +20,14 @@ function getYouTubeEmbedUrl(url) {
     return null
 }
 
-export default function VideoModal({ open, onClose, videoUrl, title }) {
-    const embed = getYouTubeEmbedUrl(videoUrl)
+// Our own rendered videos are served from /video as MP4 files
+function isVideoFile(url) {
+    return /\.(mp4|webm)(\?.*)?$/i.test(url || '')
+}
+
+export default function VideoModal({ open, onClose, videoUrl, title, poster }) {
+    const file = isVideoFile(videoUrl)
+    const embed = file ? null : getYouTubeEmbedUrl(videoUrl)
 
     useEffect(() => {
         if (!open) return
@@ -58,7 +64,16 @@ export default function VideoModal({ open, onClose, videoUrl, title }) {
                             <button onClick={onClose}>Close</button>
                         </div>
                         <div className="video-modal-frame">
-                            {embed ? (
+                            {file ? (
+                                <video
+                                    src={videoUrl}
+                                    poster={poster || undefined}
+                                    title={title || 'Project video'}
+                                    controls
+                                    autoPlay
+                                    playsInline
+                                />
+                            ) : embed ? (
                                 <iframe
                                     src={embed}
                                     title={title || 'YouTube video'}
@@ -66,7 +81,7 @@ export default function VideoModal({ open, onClose, videoUrl, title }) {
                                     allowFullScreen
                                 />
                             ) : (
-                                <div className="video-modal-error">Invalid YouTube URL</div>
+                                <div className="video-modal-error">Video unavailable</div>
                             )}
                         </div>
                     </motion.div>

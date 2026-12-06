@@ -62,7 +62,7 @@
 
 .nav-links {
     display: flex;
-    gap: 3rem;
+    gap: 1.5rem;
     list-style: none;
     opacity: 0;
     animation: fadeSlideUp 0.6s 0.3s var(--ease-out) forwards;
@@ -330,8 +330,18 @@
     white-space: nowrap;
 }
 
-@media (max-width: 1360px) {
+.mobile-menu.active .mobile-nav-links li:nth-child(6) .mobile-nav-link {
+    transition-delay: 0.35s;
+}
+
+/* The header is capped at 1200px, so with six links the spacing has to stay tight
+   and the status pill goes first on narrower screens, before the button gets pushed out */
+@media (max-width: 1280px) {
+    .nav-status {
+        display: none;
+    }
+
     .nav-links {
-        gap: 2rem;
+        gap: 1.25rem;
     }
 }

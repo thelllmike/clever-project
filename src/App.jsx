@@ -20,6 +20,8 @@ const Dither = lazy(() => import('./components/Dither'))
 const Projects = lazy(() => import('./components/Projects/Projects'))
 const POS = lazy(() => import('./components/POS/POS'))
 const Careers = lazy(() => import('./components/Careers/Careers'))
+const BlogIndex = lazy(() => import('./components/Blog/Blog').then(m => ({ default: m.BlogIndex })))
+const BlogPost = lazy(() => import('./components/Blog/Blog').then(m => ({ default: m.BlogPost })))
 
 function Home() {
   useSeo({
@@ -89,6 +91,8 @@ function App() {
           <Route path="/pos" element={<POS />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/careers/:roleId" element={<Careers />} />
+          <Route path="/blog" element={<BlogIndex />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
         </Routes>
       </Suspense>
     </BrowserRouter>
